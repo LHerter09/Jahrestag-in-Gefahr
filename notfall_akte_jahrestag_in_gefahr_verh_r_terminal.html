@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NOTFALL-AKTE: Jahrestag in Gefahr. • AKTE-09-XMAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pine: {
+                            950: '#071510',
+                            900: '#0d241c',
+                            800: '#133126',
+                            700: '#1c4637',
+                        },
+                        parchment: {
+                            100: '#fbf6ea',
+                            200: '#f4ead5',
+                            300: '#e8d8b7',
+                        },
+                        gold: {
+                            300: '#f6e29c',
+                            400: '#e6c667',
+                            500: '#d4af37',
+                            600: '#a8841e',
+                        },
+                        crimson: {
+                            500: '#a61c1c',
+                            600: '#7d1212',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-pine-deep: #071510;
+            --bg-pine: #0d241c;
+            --bg-pine-card: #133126;
+            --paper: #f4ead5;
+            --paper-light: #fbf6ea;
+            --gold: #d4af37;
+            --gold-light: #f0d78c;
+            --crimson: #a61c1c;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100dvh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.14), transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(28, 70, 55, 0.65), transparent 50%),
+                linear-gradient(165deg, #071510 0%, #0d241c 52%, #081812 100%);
+            color: #f4ead5;
+            overflow-x: hidden;
+        }
+
+        /* Subtile Papierstruktur für Aktenkarten */
+        .dossier-paper {
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.65), transparent 45%),
+                radial-gradient(circle at 88% 88%, rgba(168, 132, 30, 0.12), transparent 50%),
+                linear-gradient(180deg, #fbf6ea 0%, #f4ead5 62%, #eadab9 100%);
+            color: #0d241c;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(212, 175, 55, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            position: relative;
+        }
+
+        .dossier-paper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0.055;
+            background-image: radial-gradient(#0d241c 0.65px, transparent 0.65px);
+            background-size: 6px 6px;
+        }
+
+        .gold-foil-btn {
+            background: linear-gradient(135deg, #b88d22 0%, #f0d78c 32%, #d4af37 58%, #f6e29c 82%, #9e7516 100%);
+            color: #091913;
+            box-shadow:
+                0 8px 24px rgba(212, 175, 55, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .gold-foil-btn:hover {
+            filter: brightness(1.05);
+        }
+
+        .gold-foil-btn:active {
+            transform: scale(0.985);
+        }
+
+        .crimson-stamp {
+            color: #a61c1c;
+            border: 2.5px solid rgba(166, 28, 28, 0.82);
+            background: rgba(166, 28, 28, 0.07);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: rotate(-2.5deg);
+            box-shadow: inset 0 0 0 1px rgba(166, 28, 28, 0.25);
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 32% 28%, #d13030 0%, #a61c1c 58%, #630c0c 100%);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.38),
+                inset 0 2px 4px rgba(255, 205, 205, 0.35),
+                inset 0 -3px 6px rgba(40, 2, 2, 0.65);
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.988);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-enter {
+            animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes stampShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .shake-feedback {
+            animation: stampShake 0.34s ease-in-out;
+        }
+
+        @keyframes scanPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35), 0 0 32px rgba(16, 185, 129, 0.14); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), 0 0 42px rgba(212, 175, 55, 0.32); }
+        }
+
+        .scanner-active {
+            animation: scanPulse 1.3s ease-in-out infinite;
+        }
+
+        #ambient-canvas, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #ambient-canvas {
+            z-index: 1;
+        }
+
+        #confetti-canvas {
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300 flex flex-col items-center px-3.5 py-4 sm:py-6">
+
+    <!-- Subtiler Schnee- & Goldstaub-Layer -->
+    <canvas id="ambient-canvas"></canvas>
+    <!-- Konfetti-Layer für das Finale -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Schlanker Akten-Header mit Fortschrittspunkten -->
+    <header class="w-full max-w-md z-20 mb-4">
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-pine-900/85 backdrop-blur-md border border-gold-500/30 px-3.5 py-2.5 shadow-lg">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_8px_#e6c667]"></span>
+                    <span class="font-mono text-[11px] font-bold tracking-[0.16em] text-gold-300 truncate">
+                        AKTE-09-XMAS
+                    </span>
+                </div>
+                <p id="header-subtitle" class="font-mono text-[10px] text-parchment-200/70 truncate mt-0.5">
+                    Briefing • Verhör-Terminal
+                </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                    type="button"
+                    onclick="openCustomizeModal()"
+                    class="px-2.5 py-1.5 rounded-xl bg-pine-800/90 hover:bg-pine-700 border border-gold-500/35 font-mono text-[11px] font-semibold text-gold-300 transition cursor-pointer"
+                >
+                    Anpassen
+                </button>
+                <button
+                    type="button"
+                    onclick="resetCase()"
+                    title="Akte zurücksetzen"
+                    class="px-2.5 py-1.5 rounded-xl bg-pine-950/80 hover:bg-pine-800 border border-parchment-200/20 font-mono text-[11px] font-semibold text-parchment-200/85 transition cursor-pointer"
+                >
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- 6 Fortschrittspunkte (0 = Briefing, 1-4 = Fragen, 5 = Biometrie) -->
+        <div class="mt-2.5 px-1 flex items-center justify-between gap-2">
+            <div id="progress-dots" class="flex items-center gap-1.5 flex-1" aria-label="Fortschritt"></div>
+            <span id="clue-counter" class="font-mono text-[10px] text-gold-300/90 tracking-wider">
+                0/4 Hinweise
+            </span>
+        </div>
+    </header>
+
+    <!-- Hauptcontainer -->
+    <main class="w-full max-w-md z-20 flex-1 flex flex-col justify-center">
+
+        <!-- STUFE 0: BRIEFING / INTRO -->
+        <section id="stage-intro" class="dossier-paper rounded-3xl p-5 sm:p-7 card-enter">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-pine-900/15">
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-pine-800/75 font-bold">
+                    GEHEIM • AKTE-09-XMAS
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pine-900 text-gold-300 font-mono text-[10px] font-semibold">
+                    9. Jahrestag
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                    <div class="crimson-stamp inline-block px-3 py-0.5 rounded-md font-mono text-xs font-bold tracking-[0.14em] uppercase mb-1.5">
+                        NOTFALL-AKTE
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-[1.75rem] font-extrabold text-pine-950 leading-tight">
+                        Jahrestag in Gefahr.
+                    </h1>
+                </div>
+                <div class="wax-seal w-11 h-11 rounded-full flex items-center justify-center text-parchment-100 font-display font-bold text-sm shrink-0 border border-gold-300/40">
+                    09
+                </div>
+            </div>
+
+            <!-- Ermittlerin & Verdächtiger Badges -->
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <div class="rounded-2xl bg-pine-900 text-parchment-100 p-3 border border-gold-500/40 flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-base shrink-0">
+                        🕵️‍♀️
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-mono text-[9px] uppercase tracking-widest text-gold-300/80">Leitung</div>
+                        <div class="font-display text-sm font-bold truncate">Ermittlerin</div>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-pine-950 text-parchment-200 p-3 border border-crimson-500/50 flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-crimson-500/20 border border-crimson-500/50 flex items-center justify-center text-base shrink-0">
+                        🎭
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-mono text-[9px] uppercase tracking-widest text-red-300/85">Unter Verdacht</div>
+                        <div class="font-display text-sm font-bold truncate">Verdächtiger</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm text-pine-900/90 leading-relaxed mb-4">
+                <span class="font-semibold text-pine-950">Zeugenbericht:</span> Der Verdächtige hat die Überraschung in einer Nacht-und-Nebel-Aktion aus der Wohnung geschmuggelt – Begründung: akuter <span class="italic font-medium">„Hunger-Alarm“</span> und höchste Sicherheitsstufe.
+            </p>
+
+            <!-- Gesammelte Hinweise (Kompakt) -->
+            <div class="rounded-2xl bg-pine-900/95 text-parchment-200 p-3.5 mb-5 border border-gold-500/35">
+                <div class="font-mono text-[10px] uppercase tracking-[0.15em] text-gold-300 font-bold mb-2">
+                    Einsatzprotokoll • 4 Fragen + Biometrie
+                </div>
+                <ul id="intro-clues-list" class="space-y-1.5 font-mono text-[11px] text-parchment-200/80"></ul>
+            </div>
+
+            <button
+                type="button"
+                onclick="startInvestigation()"
+                class="w-full py-3.5 px-5 rounded-2xl gold-foil-btn font-display font-bold text-base tracking-wide transition cursor-pointer"
+            >
+                Ermittlung starten →
+            </button>
+        </section>
+
+        <!-- STUFEN 1-4: VERHÖR-FRAGEN -->
+        <section id="stage-question" class="dossier-paper rounded-3xl p-5 sm:p-7 hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="q-step-pill" class="px-3 py-1 rounded-full bg-pine-900 text-gold-300 font-mono text-[11px] font-bold tracking-wider uppercase">
+                    Frage 1 / 4
+                </span>
+                <span id="q-category" class="font-mono text-[10px] uppercase tracking-[0.14em] text-pine-800/75 font-semibold">
+                    Ortungscheck
+                </span>
+            </div>
+
+            <h2 id="q-title" class="font-display text-xl sm:text-[1.45rem] font-bold text-pine-950 leading-snug mb-4"></h2>
+
+            <div id="q-choices" class="space-y-2.5"></div>
+
+            <!-- Feedback-Box -->
+            <div id="q-feedback" class="hidden mt-4 rounded-2xl p-3.5 border font-sans text-xs sm:text-sm leading-relaxed"></div>
+
+            <!-- Freigeschalteter Hinweis -->
+            <div id="q-clue-card" class="hidden mt-3 rounded-2xl bg-pine-900 text-parchment-100 p-3.5 border border-gold-500/60">
+                <div class="font-mono text-[10px] uppercase tracking-[0.15em] text-gold-300 font-bold mb-1">
+                    Hinweis gesichert
+                </div>
+                <p id="q-clue-text" class="text-xs sm:text-sm text-parchment-100/95"></p>
+            </div>
+
+            <button
+                type="button"
+                id="q-next-btn"
+                onclick="nextStage()"
+                class="hidden w-full mt-4 py-3.5 px-5 rounded-2xl gold-foil-btn font-display font-bold text-base transition cursor-pointer"
+            >
+                Nächster Schritt →
+            </button>
+        </section>
+
+        <!-- STUFE 5: BIOMETRISCHE FREIGABE -->
+        <section id="stage-biometrics" class="dossier-paper rounded-3xl p-5 sm:p-7 text-center hidden">
+            <div class="crimson-stamp inline-block px-3 py-0.5 rounded-md font-mono text-[11px] font-bold tracking-[0.14em] uppercase mb-2">
+                FREIGABE ERFORDERLICH
+            </div>
+            <h2 class="font-display text-2xl font-extrabold text-pine-950 mb-1.5">
+                Biometrische Freigabe
+            </h2>
+            <p class="text-xs sm:text-sm text-pine-900/80 max-w-xs mx-auto mb-5">
+                Halte den Fingerabdruck-Sensor 2,5 Sekunden gedrückt, um die letzten Koordinaten zu entschlüsseln.
+            </p>
+
+            <!-- Kreisrunder SVG-Fortschrittsring -->
+            <div class="relative w-44 h-44 mx-auto flex items-center justify-center my-2">
+                <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                    <circle
+                        cx="80" cy="80" r="68"
+                        fill="none"
+                        stroke="#0d241c"
+                        stroke-opacity="0.16"
+                        stroke-width="8"
+                    />
+                    <circle
+                        id="bio-ring"
+                        cx="80" cy="80" r="68"
+                        fill="none"
+                        stroke="url(#goldRingGrad)"
+                        stroke-width="8"
+                        stroke-linecap="round"
+                        stroke-dasharray="427.256"
+                        stroke-dashoffset="427.256"
+                        class="transition-[stroke-dashoffset] duration-75"
+                    />
+                    <defs>
+                        <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#10b981" />
+                            <stop offset="55%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#f6e29c" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <button
+                    type="button"
+                    id="bio-button"
+                    onpointerdown="beginBiometricHold(event)"
+                    onpointerup="cancelBiometricHold()"
+                    onpointerleave="cancelBiometricHold()"
+                    onpointercancel="cancelBiometricHold()"
+                    class="absolute inset-4 rounded-full bg-pine-900 border-2 border-gold-500/70 flex flex-col items-center justify-center select-none touch-none active:scale-95 transition cursor-pointer shadow-xl"
+                >
+                    <span class="text-3xl leading-none mb-1">🫆</span>
+                    <span id="bio-pct" class="font-mono text-xs font-bold text-gold-300 tracking-wider">0%</span>
+                </button>
+            </div>
+
+            <div id="bio-readout" class="mt-4 font-mono text-xs text-pine-900/85 font-medium">
+                Sensor bereit • Gedrückt halten
+            </div>
+        </section>
+
+        <!-- FINALE: WACHS-VERSIEGELTE ENTHÜLLUNG -->
+        <section id="stage-reveal" class="dossier-paper rounded-3xl p-5 sm:p-7 text-center hidden">
+            <div class="flex items-center justify-center mb-3">
+                <div class="wax-seal w-14 h-14 rounded-full flex items-center justify-center text-parchment-100 text-2xl border border-gold-300/50">
+                    ✦
+                </div>
+            </div>
+
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-pine-800/75 font-bold mb-1">
+                ZUGRIFF GEWÄHRT • AKTE-09-XMAS
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+                Versteck lokalisiert
+            </h2>
+
+            <div class="rounded-2xl bg-pine-900 text-parchment-100 p-4 sm:p-5 border border-gold-500/60 text-left mb-4 shadow-inner">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-300 font-bold mb-1">
+                    Aktuelles Versteck
+                </div>
+                <p id="reveal-spot" class="font-display text-xl sm:text-2xl font-bold text-parchment-100 leading-snug"></p>
+                <p class="text-xs sm:text-sm text-parchment-200/85 mt-2 leading-relaxed">
+                    Dort wartet der verschlossene Umschlag auf dich. Alle 4 Hinweise aus dem Verhör sind gesichert.
+                </p>
+            </div>
+
+            <!-- Gesammelte Hinweise im Finale -->
+            <div class="rounded-2xl bg-parchment-300/55 border border-pine-900/15 p-3.5 text-left mb-4">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-pine-900/75 font-bold mb-2">
+                    Gesicherte Akten-Hinweise
+                </div>
+                <ul id="reveal-clues" class="space-y-1 text-xs text-pine-950 font-medium"></ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button
+                    type="button"
+                    onclick="triggerConfetti(130)"
+                    class="flex-1 py-3 px-4 rounded-2xl gold-foil-btn font-display font-bold text-sm cursor-pointer"
+                >
+                    Konfetti erneut
+                </button>
+                <button
+                    type="button"
+                    onclick="resetCase()"
+                    class="py-3 px-4 rounded-2xl bg-pine-900 text-gold-300 border border-gold-500/40 font-mono text-xs font-bold cursor-pointer"
+                >
+                    Reset
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Kompaktes Anpassen-Modal -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="dossier-paper w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-pine-900/15">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-pine-950">Versteck anpassen</h3>
+                    <p class="font-mono text-[10px] text-pine-800/75">Wird per ?spot=... &amp; Link geteilt</p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeCustomizeModal()"
+                    class="w-8 h-8 rounded-xl bg-pine-900 text-gold-300 font-bold text-sm cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <label for="spot-input" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-pine-900 mb-1.5">
+                Versteck im Auto
+            </label>
+            <input
+                id="spot-input"
+                type="text"
+                class="w-full rounded-xl bg-parchment-100 border border-pine-900/30 px-3.5 py-2.5 text-sm text-pine-950 focus:outline-none focus:border-gold-600 mb-2.5"
+                placeholder="Handschuhfach im Auto"
+            >
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <button type="button" onclick="setPresetSpot('Handschuhfach im Auto')" class="px-2.5 py-1 rounded-lg bg-pine-900/10 hover:bg-pine-900/20 font-mono text-[11px] text-pine-950 cursor-pointer">Handschuhfach</button>
+                <button type="button" onclick="setPresetSpot('Kofferraum unter der Matte')" class="px-2.5 py-1 rounded-lg bg-pine-900/10 hover:bg-pine-900/20 font-mono text-[11px] text-pine-950 cursor-pointer">Kofferraum</button>
+                <button type="button" onclick="setPresetSpot('Sonnenblende Beifahrerseite')" class="px-2.5 py-1 rounded-lg bg-pine-900/10 hover:bg-pine-900/20 font-mono text-[11px] text-pine-950 cursor-pointer">Sonnenblende</button>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button
+                    type="button"
+                    onclick="saveSpotConfig()"
+                    class="w-full py-3 rounded-2xl gold-foil-btn font-display font-bold text-sm cursor-pointer"
+                >
+                    Speichern
+                </button>
+                <button
+                    type="button"
+                    onclick="copyShareLink()"
+                    class="w-full py-2.5 rounded-2xl bg-pine-900 text-gold-300 border border-gold-500/40 font-mono text-xs font-bold cursor-pointer"
+                >
+                    Share-Link kopieren
+                </button>
+                <p id="copy-status" class="hidden text-center font-mono text-xs font-bold text-pine-950 pt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_SPOT = 'Handschuhfach im Auto';
+        const STORAGE_KEY = 'akte_09_xmas_spot_v1';
+
+        const CASES = [
+            {
+                step: 'Frage 1 / 4',
+                category: 'Ortungscheck',
+                question: 'Wo verschwindet der Verdächtige erfahrungsgemäß am längsten, wenn er eigentlich „nur kurz“ weg ist?',
+                clue: 'In der Wohnung ist die Beute definitiv nicht mehr.',
+                wrongFeedback: 'Netter Versuch – die Aktenlage beweist etwas anderes.',
+                options: [
+                    { label: 'A) Auf dem Klo', correct: true, okText: 'Aktenkundig bestätigt: Treffer.' },
+                    { label: 'B) Beim schnellen Müllrausbringen', correct: false },
+                    { label: 'C) Im Baumarkt „nur für eine Schraube“', correct: false }
+                ]
+            },
+            {
+                step: 'Frage 2 / 4',
+                category: 'Spürhund-Einsatz',
+                question: 'Welche Spezialeinheit kann den Verdächtigen und die geschmuggelte Überraschung am zuverlässigsten aufspüren?',
+                clue: 'Spur führt nach draußen – Richtung frische Luft.',
+                wrongFeedback: 'Zu viel Technik, zu wenig Leckerli-Motivation.',
+                options: [
+                    { label: 'A) Eine Drohne mit Wärmebildkamera', correct: false },
+                    { label: 'B) Laya – die flauschigste Spürnase im Dienst', correct: true, okText: 'Spürhund Laya hat die Witterung aufgenommen.' },
+                    { label: 'C) Ein Praktikant mit Kompass', correct: false }
+                ]
+            },
+            {
+                step: 'Frage 3 / 4',
+                category: 'Beziehungs-Tribunal',
+                question: 'Wie lautet Paragraph 1 nach 9 Jahren Beziehung?',
+                clue: 'Kooperation zahlt sich aus: Motiv ist „Hunger-Alarm“.',
+                wrongFeedback: 'Mutige These. Bitte noch einmal in die Beziehungsakte schauen.',
+                options: [
+                    { label: 'A) Der Verdächtige hat immer Recht (außer wenn er es nicht hat)', correct: false },
+                    { label: 'B) Die Ermittlerin hat immer Recht – und der Verdächtige hat das gut akzeptiert', correct: true, okText: 'Paragraph 1 einstimmig protokolliert.' },
+                    { label: 'C) Unentschieden nach Verlängerung', correct: false }
+                ]
+            },
+            {
+                step: 'Frage 4 / 4',
+                category: 'Motiv-Check',
+                question: 'Womit lässt sich ein akuter „Hunger-Alarm“ nach 9 Jahren am besten entschärfen?',
+                clue: 'Der eigentliche Umschlag mit den Details wartet im Versteck.',
+                wrongFeedback: 'Das wäre ja schon fast ein Verbrechen.',
+                options: [
+                    { label: 'A) Mit einem trockenen Knäckebrot', correct: false },
+                    { label: 'B) Mit einem richtig guten Essen und Drinks', correct: true, okText: 'Alle 4 Hinweise gesichert.' },
+                    { label: 'C) Mit einer PowerPoint-Präsentation', correct: false }
+                ]
+            }
+        ];
+
+        let state = {
+            stage: 0, // 0 = intro, 1..4 = questions, 5 = biometrics, 6 = reveal
+            clues: [false, false, false, false],
+            spot: DEFAULT_SPOT
+        };
+
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
+        let holdInterval = null;
+        let holdProgress = 0;
+
+        function loadSpot() {
+            let spot = DEFAULT_SPOT;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved && saved.trim()) spot = saved.trim();
+            } catch (_) {}
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const paramSpot = params.get('spot');
+                if (paramSpot && paramSpot.trim()) {
+                    spot = paramSpot.trim();
+                    localStorage.setItem(STORAGE_KEY, spot);
+                }
+            } catch (_) {}
+
+            state.spot = spot;
+        }
+
+        function updateHeaderAndDots() {
+            const unlocked = state.clues.filter(Boolean).length;
+            document.getElementById('clue-counter').textContent = `${unlocked}/4 Hinweise`;
+
+            const subtitles = [
+                'Briefing • Verhör-Terminal',
+                'Stufe 1/4 • Ortungscheck',
+                'Stufe 2/4 • Spürhund-Einsatz',
+                'Stufe 3/4 • Beziehungs-Tribunal',
+                'Stufe 4/4 • Motiv-Check',
+                'Freigabe • Biometrie-Scan',
+                'Entschlüsselt • Versteck offen'
+            ];
+            document.getElementById('header-subtitle').textContent = subtitles[state.stage] || subtitles[0];
+
+            const dotsContainer = document.getElementById('progress-dots');
+            dotsContainer.innerHTML = '';
+            const totalDots = 6;
+            for (let i = 0; i < totalDots; i++) {
+                const dot = document.createElement('span');
+                const activeStage = Math.min(state.stage, 5);
+                const isDone = i < activeStage || state.stage === 6;
+                const isCurrent = i === activeStage && state.stage < 6;
+                dot.className = isCurrent
+                    ? 'h-1.5 flex-1 rounded-full bg-gold-400 shadow-[0_0_8px_rgba(230,198,103,0.85)] transition-all'
+                    : isDone
+                        ? 'h-1.5 flex-1 rounded-full bg-emerald-400/85 transition-all'
+                        : 'h-1.5 flex-1 rounded-full bg-pine-950/90 border border-gold-500/25 transition-all';
+                dotsContainer.appendChild(dot);
+            }
+
+            const introList = document.getElementById('intro-clues-list');
+            introList.innerHTML = CASES.map((c, idx) => {
+                const done = state.clues[idx];
+                return `<li class="flex items-start gap-2 ${done ? 'text-gold-300' : 'text-parchment-200/65'}">
+                    <span>${done ? '✦' : '•'}</span>
+                    <span>${done ? c.clue : `Hinweis ${idx + 1} (${c.category}) – noch verschlüsselt`}</span>
+                </li>`;
+            }).join('');
+        }
+
+        function showStage(id) {
+            ['stage-intro', 'stage-question', 'stage-biometrics', 'stage-reveal'].forEach(elId => {
+                const el = document.getElementById(elId);
+                el.classList.add('hidden');
+                el.classList.remove('card-enter');
+            });
+            const active = document.getElementById(id);
+            active.classList.remove('hidden');
+            void active.offsetWidth;
+            active.classList.add('card-enter');
+        }
+
+        function startInvestigation() {
+            state.stage = 1;
+            updateHeaderAndDots();
+            renderQuestion(0);
+            showStage('stage-question');
+        }
+
+        function renderQuestion(idx) {
+            const item = CASES[idx];
+            document.getElementById('q-step-pill').textContent = item.step;
+            document.getElementById('q-category').textContent = item.category;
+            document.getElementById('q-title').textContent = item.question;
+
+            const feedback = document.getElementById('q-feedback');
+            const clueCard = document.getElementById('q-clue-card');
+            const nextBtn = document.getElementById('q-next-btn');
+            feedback.className = 'hidden mt-4 rounded-2xl p-3.5 border font-sans text-xs sm:text-sm leading-relaxed';
+            clueCard.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            const choicesEl = document.getElementById('q-choices');
+            choicesEl.innerHTML = '';
+
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl bg-parchment-100/90 hover:bg-parchment-100 border border-pine-900/20 hover:border-gold-600/70 text-pine-950 font-medium text-xs sm:text-sm transition cursor-pointer shadow-sm';
+                btn.textContent = opt.label;
+                btn.onclick = () => {
+                    if (opt.correct) {
+                        choicesEl.querySelectorAll('button').forEach(b => {
+                            b.disabled = true;
+                            b.classList.add('opacity-55');
+                        });
+                        btn.classList.remove('opacity-55', 'bg-parchment-100/90', 'text-pine-950');
+                        btn.classList.add('bg-pine-900', 'text-gold-300', 'border-gold-500');
+
+                        feedback.textContent = opt.okText;
+                        feedback.className = 'mt-4 rounded-2xl p-3.5 border bg-emerald-950/10 border-emerald-700/40 text-pine-950 font-semibold text-xs sm:text-sm';
+
+                        state.clues[idx] = true;
+                        updateHeaderAndDots();
+
+                        document.getElementById('q-clue-text').textContent = item.clue;
+                        clueCard.classList.remove('hidden');
+
+                        nextBtn.textContent = idx < CASES.length - 1
+                            ? 'Nächste Frage →'
+                            : 'Zur biometrischen Freigabe →';
+                        nextBtn.classList.remove('hidden');
+                    } else {
+                        btn.classList.remove('shake-feedback');
+                        void btn.offsetWidth;
+                        btn.classList.add('shake-feedback', 'border-crimson-500');
+
+                        feedback.textContent = item.wrongFeedback;
+                        feedback.className = 'mt-4 rounded-2xl p-3.5 border bg-crimson-500/10 border-crimson-500/50 text-crimson-600 font-semibold text-xs sm:text-sm shake-feedback';
+                    }
+                };
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        function nextStage() {
+            if (state.stage < 4) {
+                state.stage += 1;
+                updateHeaderAndDots();
+                renderQuestion(state.stage - 1);
+            } else {
+                state.stage = 5;
+                resetBiometricsUI();
+                updateHeaderAndDots();
+                showStage('stage-biometrics');
+            }
+        }
+
+        function resetBiometricsUI() {
+            holdProgress = 0;
+            const ring = document.getElementById('bio-ring');
+            ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+            document.getElementById('bio-pct').textContent = '0%';
+            document.getElementById('bio-readout').textContent = 'Sensor bereit • Gedrückt halten';
+            document.getElementById('bio-button').classList.remove('scanner-active');
+        }
+
+        function beginBiometricHold(e) {
+            if (e) e.preventDefault();
+            if (holdInterval || state.stage !== 5) return;
+
+            const btn = document.getElementById('bio-button');
+            const ring = document.getElementById('bio-ring');
+            const pctEl = document.getElementById('bio-pct');
+            const readout = document.getElementById('bio-readout');
+
+            btn.classList.add('scanner-active');
+            readout.textContent = 'Abgleich läuft… nicht loslassen';
+
+            if (navigator.vibrate) {
+                try { navigator.vibrate(25); } catch (_) {}
+            }
+
+            const durationMs = 2500;
+            const tickMs = 40;
+            const step = 100 / (durationMs / tickMs);
+
+            holdInterval = setInterval(() => {
+                holdProgress = Math.min(100, holdProgress + step);
+                const rounded = Math.round(holdProgress);
+                pctEl.textContent = `${rounded}%`;
+                ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - holdProgress / 100));
+
+                if (holdProgress >= 100) {
+                    clearInterval(holdInterval);
+                    holdInterval = null;
+                    btn.classList.remove('scanner-active');
+                    if (navigator.vibrate) {
+                        try { navigator.vibrate([35, 40, 65]); } catch (_) {}
+                    }
+                    showReveal();
+                }
+            }, tickMs);
+        }
+
+        function cancelBiometricHold() {
+            if (holdInterval) {
+                clearInterval(holdInterval);
+                holdInterval = null;
+            }
+            document.getElementById('bio-button').classList.remove('scanner-active');
+            if (state.stage === 5 && holdProgress < 100) {
+                document.getElementById('bio-readout').textContent = 'Unterbrochen • Erneut 2,5s gedrückt halten';
+            }
+        }
+
+        function showReveal() {
+            state.stage = 6;
+            updateHeaderAndDots();
+            document.getElementById('reveal-spot').textContent = state.spot || DEFAULT_SPOT;
+            document.getElementById('reveal-clues').innerHTML = CASES.map(c =>
+                `<li class="flex items-start gap-2"><span class="text-gold-600 font-bold">✓</span><span>${c.clue}</span></li>`
+            ).join('');
+            showStage('stage-reveal');
+            triggerConfetti(150);
+        }
+
+        function resetCase() {
+            cancelBiometricHold();
+            state.stage = 0;
+            state.clues = [false, false, false, false];
+            resetBiometricsUI();
+            updateHeaderAndDots();
+            showStage('stage-intro');
+        }
+
+        function openCustomizeModal() {
+            document.getElementById('spot-input').value = state.spot;
+            document.getElementById('copy-status').classList.add('hidden');
+            document.getElementById('customize-modal').classList.remove('hidden');
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById('customize-modal').classList.add('hidden');
+        }
+
+        function setPresetSpot(val) {
+            document.getElementById('spot-input').value = val;
+        }
+
+        function saveSpotConfig() {
+            const val = document.getElementById('spot-input').value.trim() || DEFAULT_SPOT;
+            state.spot = val;
+            try {
+                localStorage.setItem(STORAGE_KEY, val);
+                const url = new URL(window.location.href);
+                url.searchParams.set('spot', val);
+                window.history.replaceState({}, '', url.toString());
+            } catch (_) {}
+            if (state.stage === 6) {
+                document.getElementById('reveal-spot').textContent = state.spot;
+            }
+            closeCustomizeModal();
+        }
+
+        function copyShareLink() {
+            const val = document.getElementById('spot-input').value.trim() || DEFAULT_SPOT;
+            state.spot = val;
+            try { localStorage.setItem(STORAGE_KEY, val); } catch (_) {}
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('spot', val);
+            const shareUrl = url.toString();
+
+            const status = document.getElementById('copy-status');
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                status.textContent = 'Link kopiert.';
+            } catch (_) {
+                status.textContent = shareUrl;
+            }
+            document.body.removeChild(ta);
+            status.classList.remove('hidden');
+        }
+
+        // Animierter Schnee- & Goldstaub-Hintergrund
+        (function initAmbientDust() {
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0;
+
+            const particles = Array.from({ length: 42 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                r: 0.9 + Math.random() * 2.1,
+                speedY: 0.00035 + Math.random() * 0.00075,
+                drift: (Math.random() - 0.5) * 0.0004,
+                gold: Math.random() > 0.55,
+                alpha: 0.18 + Math.random() * 0.52
+            }));
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            function tick() {
+                ctx.clearRect(0, 0, w, h);
+                for (const p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.drift;
+                    if (p.y > 1.04) {
+                        p.y = -0.04;
+                        p.x = Math.random();
+                    }
+                    if (p.x > 1.04) p.x = -0.04;
+                    if (p.x < -0.04) p.x = 1.04;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold
+                        ? `rgba(240, 215, 140, ${p.alpha})`
+                        : `rgba(251, 246, 234, ${p.alpha * 0.7})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+
+        // Konfetti für das Finale
+        let confettiPieces = [];
+        let confettiRunning = false;
+
+        function triggerConfetti(count = 130) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const colors = ['#d4af37', '#f6e29c', '#fbf6ea', '#a61c1c', '#34d399'];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * window.innerWidth,
+                    y: -15 - Math.random() * window.innerHeight * 0.5,
+                    w: 6 + Math.random() * 6,
+                    h: 4 + Math.random() * 5,
+                    vx: (Math.random() - 0.5) * 3.5,
+                    vy: 2.2 + Math.random() * 4.2,
+                    rot: Math.random() * Math.PI * 2,
+                    vr: (Math.random() - 0.5) * 0.22,
+                    color: colors[i % colors.length],
+                    life: 1
+                });
+            }
+
+            if (!confettiRunning) {
+                confettiRunning = true;
+                const draw = () => {
+                    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                    confettiPieces.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.vr;
+                        p.life -= 0.0045;
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.globalAlpha = Math.max(0, p.life);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    });
+                    confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < window.innerHeight + 30);
+                    if (confettiPieces.length > 0) {
+                        requestAnimationFrame(draw);
+                    } else {
+                        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                        confettiRunning = false;
+                    }
+                };
+                requestAnimationFrame(draw);
+            }
+        }
+
+        loadSpot();
+        updateHeaderAndDots();
+    </script>
+</body>
+</html>
